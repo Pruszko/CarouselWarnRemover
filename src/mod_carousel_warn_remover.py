@@ -1,10 +1,11 @@
 import logging
 
 from frameworks.wulf import ViewModel
+from gui.impl.gen import R
 from gui.impl.lobby.hangar.random.random_hangar import RandomHangar
 from gui.impl.pub.view_component import ViewComponent
 
-from openwg_gameface import gf_mod_inject, ModDynAccessor, manager
+from openwg_gameface import gf_mod_inject
 
 
 log = logging.getLogger(__name__)
@@ -30,9 +31,6 @@ def overrideIn(cls, condition=lambda: True):
     return _overrideMethod
 
 
-CAROUSEL_WARN_REMOVER_VIEW = "pruszko.carousel_warn_remover.view"
-
-
 class CarouselWarnRemoverModel(ViewModel):
 
     def __init__(self, properties=0, commands=0):
@@ -43,7 +41,7 @@ class CarouselWarnRemoverModel(ViewModel):
 
         gf_mod_inject(
             model=self,
-            name=CAROUSEL_WARN_REMOVER_VIEW,
+            name="R.mods.pruszko.carousel_warn_remover.view",
             modules=[
                 'coui://gui/gameface/carousel_warn_remover/CarouselWarnRemoverView.js'
             ],
@@ -52,7 +50,7 @@ class CarouselWarnRemoverModel(ViewModel):
 
 class CarouselWarnRemoverView(ViewComponent[CarouselWarnRemoverModel]):
 
-    VIEW_LAYOUT_ID = ModDynAccessor(CAROUSEL_WARN_REMOVER_VIEW)
+    VIEW_LAYOUT_ID = R.mods.pruszko.carousel_warn_remover.view
 
     def __init__(self):
         super(CarouselWarnRemoverView, self).__init__(
@@ -72,9 +70,6 @@ class CarouselWarnRemoverView(ViewComponent[CarouselWarnRemoverModel]):
 def _initChildren(func, self):
     self = self  # type: RandomHangar
     func(self)
-
-    if not manager.isResMapValidated:
-        return
 
     self.setChildView(
         resourceID=CarouselWarnRemoverView.VIEW_LAYOUT_ID(),
